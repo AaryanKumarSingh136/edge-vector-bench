@@ -135,13 +135,40 @@ python generate_charts.py
 
 Outputs will be saved in `results/plots/`.
 
+### OOM-Guard Resilience Benchmark (Crash Prevention)
+To evaluate the novel **OOM-Guard** kernel-collaborative engine against Vanilla FAISS under an extreme memory surge:
+
+```bash
+python eval_oom_guard.py --ram_cap_mb 256 --surge_at_query 800 --surge_size_mb 95 --total_queries 2000
+```
+
+Generate resilience timeline and survival rate figures:
+```bash
+python generate_resilience_charts.py
+```
+
+Compile the formal Review 2 publication PDF report:
+```bash
+python generate_review2_report_pdf.py
+```
+
 ---
 
-## 6. Supported Index Architectures
+## 6. Supported Index Architectures & Systems Contributions
 
 1. **HNSW (Hierarchical Navigable Small World):** Graph-based approximate nearest neighbor search with multi-layer skip-list hierarchy.
 2. **IVF-Flat (Inverted File Flat):** Voronoi cell coarse quantization with uncompressed vector coordinates in inverted lists.
 3. **IVF-PQ (Inverted File with Product Quantization):** Coarse Voronoi quantization combined with orthogonal subspace product quantization for high compression ratios.
+4. **OOM-Guard (Kernel-Collaborative Resilient Engine):** Novel autonomous edge retrieval architecture coupling Linux kernel Pressure Stall Information (PSI) and an in-situ memory shedding state machine to eliminate kernel `SIGKILL 137` process crashes.
+
+---
+
+## 7. Deliverables & Publications
+
+- **Review 1 Paper Draft:** [`REVIEW_1_PAPER_DRAFT.md`](REVIEW_1_PAPER_DRAFT.md)
+- **Review 2 Research Manuscript:** [`REVIEW_2_RESEARCH_PAPER.md`](REVIEW_2_RESEARCH_PAPER.md)
+- **Developer Survival Matrix V2:** [`results/SURVIVAL_MATRIX_V2.md`](results/SURVIVAL_MATRIX_V2.md)
+- **Review 2 Publication PDF Report:** [`results/Review_2_OOM_Guard_Research_Report.pdf`](results/Review_2_OOM_Guard_Research_Report.pdf)
 
 ---
 
